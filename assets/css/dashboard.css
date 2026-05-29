@@ -1,0 +1,1022 @@
+/*
+   style para sa dashboard.php shared by profile.php via dashboard.css import.
+*/
+
+
+/* 
+   HERO BANNER (dashboard.php — large background banner at top)
+   Used by: .dash-hero in dashboard.php
+*/
+.dash-hero {
+    position: relative;
+    height: 700px;
+    background: url('../images/banner%20image.png') center/cover no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Dark overlay on top of the hero banner image */
+.dash-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Inner content wrapper — holds the hero headline text */
+.dash-hero-content {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 120px 8% 50px 8%;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+
+}
+
+/* Hero text block (tagline, subtitle) inside the banner */
+.dash-hero-content .hero-text {
+    max-width: 500px;
+    text-align: left;
+}
+
+
+/* =====================
+   DASHBOARD MAIN CONTAINER (dashboard.php — wraps all sections below the hero)
+   ===================== */
+.dashboard-container {
+    padding: 40px 8%;
+    background-color: #d1cbc7;
+    flex: 1;
+}
+
+
+/* =====================
+   WELCOME BAR (dashboard.php — greeting bar shown at the top of the dashboard)
+   Shows the logged-in user's name and a short greeting.
+   ===================== */
+.welcome-bar {
+    background-color: #554e49;
+    border-radius: 12px;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Circular avatar placeholder inside the welcome bar */
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #f5f5f5;
+}
+
+/* User's name (h3) in the welcome bar */
+.welcome-text h3 {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+/* Subtitle/greeting text (p) in the welcome bar */
+.welcome-text p {
+    color: #dfdfdf;
+    font-size: 13px;
+}
+
+
+/* =====================
+   SERVICES SECTION (dashboard.php — the service card carousel section)
+   Has a parallax background + dark overlay.
+   ===================== */
+.services-section {
+    background: url('../images/banner%20image.png') center/cover no-repeat;
+    background-attachment: fixed;
+    border-radius: 15px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Dark overlay for readability over the background image */
+.services-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(60, 55, 50, 0.85);
+}
+
+/* "Our Services" heading inside the services section */
+.services-section h2 {
+    position: relative;
+    color: #fff;
+    font-size: 32px;
+    font-family: var(--font-heading);
+    margin-bottom: 30px;
+    z-index: 2;
+}
+
+
+/* =====================
+   SERVICE CARD CAROUSEL (dashboard.php — horizontally scrollable service cards)
+   Each card links to a service page (e.g. hair_styling.php).
+   ===================== */
+.carousel-container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Horizontal scroll track */
+.carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 20px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+.carousel::-webkit-scrollbar {
+    height: 8px;
+}
+
+.carousel::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 10px;
+}
+
+.carousel::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.carousel::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* Individual service card (image + label) */
+.service-card {
+    flex: 0 0 250px;
+    height: 320px;
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 12px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Service card image — muted filter for luxury aesthetic */
+.service-card img {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    filter: brightness(0.65) contrast(0.75) saturate(0.5);
+}
+
+.service-card:hover img {
+    filter: brightness(0.9) contrast(0.95) saturate(0.8);
+}
+
+/* Card label bar — glassmorphism style at the bottom of each card */
+.card-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 70px;
+    background: linear-gradient(135deg, rgba(160, 150, 142, 0.45) 0%, rgba(100, 90, 85, 0.65) 100%);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+
+/* =====================
+   HOME / ABOUT SECTION (dashboard.php — "Our Story" section)
+   Scroll target: #home-section (linked from nav "About" button)
+   Contains: intro text, stats badges, image collage, feature pillars
+   ===================== */
+#home-section {
+    max-width: 1400px;
+    margin: 0 auto 60px auto;
+    padding: 0 4%;
+}
+
+/* Two-column flex row: text left, image collage right */
+.about-intro {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+/* Left column — text and stat badges */
+.about-text {
+    flex: 1;
+}
+
+/* Small uppercase label above the heading ("OUR STORY") */
+.about-text .section-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9c8b7e;
+    margin-bottom: 16px;
+    display: block;
+}
+
+/* Main heading in the about section */
+.about-text h2 {
+    font-family: var(--font-heading);
+    font-size: 42px;
+    color: #3e3530;
+    line-height: 1.25;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* Italic script sub-heading (Great Vibes font) */
+.about-text h2 em {
+    font-family: 'Great Vibes', cursive;
+    font-style: normal;
+    font-size: 56px;
+    color: #8a7060;
+    line-height: 0.9;
+    display: block;
+}
+
+/* Body paragraph in the about section */
+.about-text p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #6a6460;
+    max-width: 520px;
+    margin-bottom: 30px;
+}
+
+/* Row of stat badges (12+ Years, 8K+ Clients, etc.) */
+.about-badge-row {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* Individual stat badge */
+.about-badge {
+    text-align: center;
+}
+
+/* Large number in each stat badge */
+.about-badge .num {
+    font-family: var(--font-heading);
+    font-size: 34px;
+    font-weight: 700;
+    color: #554e49;
+    display: block;
+}
+
+/* Small label under the number */
+.about-badge .label {
+    font-size: 12px;
+    color: #8a7a70;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Right column — 2x2 image collage grid */
+.about-image-collage {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 220px 220px;
+    gap: 12px;
+    border-radius: 16px;
+    overflow: hidden;
+    max-width: 480px;
+}
+
+/* Images in the collage — muted filter */
+.about-image-collage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.78) contrast(0.85) saturate(0.65);
+    transition: filter 0.4s ease;
+}
+
+.about-image-collage img:hover {
+    filter: brightness(0.88) contrast(0.95) saturate(0.8);
+}
+
+/* Makes the first image span both rows (tall left image) */
+.about-image-collage .tall {
+    grid-row: span 2;
+}
+
+
+/* =====================
+   FEATURE PILLARS (dashboard.php — 4 icon cards below the about intro)
+   Cards: Expert Artistry, Premium Products, Sanctuary Ambience, Effortless Booking
+   ===================== */
+.pillars-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+/* Individual pillar card */
+.pillar-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 32px 24px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.pillar-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Circular icon container inside each pillar card */
+.pillar-icon {
+    width: 52px;
+    height: 52px;
+    background: #f0ebe7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px auto;
+    font-size: 20px;
+    color: #8a7060;
+}
+
+/* Pillar card title */
+.pillar-card h4 {
+    font-family: var(--font-heading);
+    font-size: 17px;
+    color: #3e3530;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+/* Pillar card description text */
+.pillar-card p {
+    font-size: 13px;
+    color: #8a7a70;
+    line-height: 1.7;
+}
+
+/* Horizontal rule used as visual divider between sections */
+.section-divider {
+    border: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    margin: 0 0 60px 0;
+}
+
+/* Responsive adjustments for About / Pillars */
+@media (max-width: 1024px) {
+    .about-intro {
+        flex-direction: column;
+    }
+
+    .about-image-collage {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .pillars-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .pillars-row {
+        grid-template-columns: 1fr;
+    }
+
+    .about-text h2 {
+        font-size: 30px;
+    }
+}
+
+
+/* =====================
+   FAQ & CONTACT SECTION (dashboard.php — bottom section)
+   Scroll target: #faq-contact-section (linked from nav "Contact Us" button)
+   Left column: FAQ accordion | Right column: contact form + info
+   ===================== */
+#faq-contact-section {
+    max-width: 1400px;
+    margin: 0 auto 80px auto;
+    padding: 0 4%;
+}
+
+/* Two-column grid: FAQ left, Contact right */
+.faq-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: flex-start;
+}
+
+/* "Questions?" heading above the FAQ list */
+.faq-heading {
+    font-family: var(--font-heading);
+    font-size: 38px;
+    color: #3e3530;
+    line-height: 1.2;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+/* Script sub-heading inside the FAQ heading */
+.faq-heading em {
+    font-family: 'Great Vibes', cursive;
+    font-style: normal;
+    font-size: 50px;
+    color: #8a7060;
+    display: block;
+    line-height: 0.95;
+}
+
+/* Subtitle below the FAQ heading */
+.faq-subtext {
+    font-size: 14px;
+    color: #8a7a70;
+    line-height: 1.8;
+    margin-bottom: 36px;
+}
+
+
+/* =====================
+   FAQ ACCORDION (dashboard.php — clickable expand/collapse questions)
+   ===================== */
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* One FAQ item (question + collapsible answer) */
+.faq-item {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+/* Clickable question button */
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    color: #3e3530;
+    text-align: left;
+    gap: 16px;
+    transition: background 0.3s;
+}
+
+.faq-question:hover {
+    background: #faf8f6;
+}
+
+/* + / × icon on the right of each question */
+.faq-icon {
+    flex-shrink: 0;
+    font-size: 14px;
+    color: #8a7060;
+    transition: transform 0.3s ease;
+}
+
+/* Rotate icon to × when item is open */
+.faq-item.open .faq-icon {
+    transform: rotate(45deg);
+}
+
+/* Collapsible answer body — hidden by default */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+    padding: 0 24px;
+}
+
+/* Expanded state */
+.faq-item.open .faq-answer {
+    max-height: 200px;
+    padding: 0 24px 20px 24px;
+}
+
+/* Text inside the answer */
+.faq-answer p {
+    font-size: 14px;
+    color: #6a6460;
+    line-height: 1.8;
+}
+
+
+/* =====================
+   CONTACT FORM (dashboard.php — right column of FAQ & Contact section)
+   ===================== */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 36px;
+}
+
+/* Input and textarea fields in the contact form */
+.contact-form-group input,
+.contact-form-group textarea {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: #fff;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: #3e3530;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: none;
+}
+
+.contact-form-group input:focus,
+.contact-form-group textarea:focus {
+    border-color: #9c8b7e;
+}
+
+.contact-form-group input::placeholder,
+.contact-form-group textarea::placeholder {
+    color: #bbb0aa;
+}
+
+/* "Send Message" submit button */
+.contact-submit-btn {
+    padding: 14px 32px;
+    background: #554e49;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.contact-submit-btn:hover {
+    background: #3e3530;
+    transform: translateY(-2px);
+}
+
+/* Success message shown after the form is submitted */
+.contact-success-msg {
+    font-size: 14px;
+    color: #6a9060;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+/* =====================
+   CONTACT INFO ROW (dashboard.php — address, phone, hours below the form)
+   ===================== */
+.contact-info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Individual info item (icon + text) */
+.contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    color: #6a6460;
+}
+
+/* Icon inside each contact info item */
+.contact-info-item i {
+    color: #8a7060;
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* Responsive: stack FAQ and Contact vertically on tablet/mobile */
+@media (max-width: 1024px) {
+    .faq-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+}
+
+/* =====================
+   ADMIN DASHBOARD (admin_dashboard.php)
+   ===================== */
+.admin-hero {
+    height: 380px;
+}
+
+.admin-dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 36px;
+    padding-bottom: 70px;
+}
+
+.admin-welcome-bar {
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.admin-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #554e49;
+    font-size: 20px;
+}
+
+.logout-link {
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    transition: background 0.25s ease;
+}
+
+.logout-link:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.admin-panel {
+    background: #f7f3f0;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+    padding: 28px;
+    margin-bottom: 22px;
+}
+
+.admin-panel-head h2 {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    color: #3e3530;
+    margin-bottom: 4px;
+}
+
+.admin-panel-head p {
+    color: #8a7a70;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(120px, 1fr));
+    gap: 12px;
+}
+
+.summary-card {
+    background: linear-gradient(150deg, #5d544f, #413a35);
+    border-radius: 12px;
+    padding: 16px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.summary-card span {
+    display: block;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.summary-card strong {
+    display: block;
+    color: #fff;
+    font-size: 28px;
+    font-family: var(--font-heading);
+    margin-top: 8px;
+    line-height: 1;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 13px 14px;
+    text-align: left;
+    border-bottom: 1px solid #efe9e5;
+    font-size: 13px;
+    color: #4b443f;
+    vertical-align: top;
+}
+
+.admin-table th {
+    background: #efe8e2;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #7f6f65;
+}
+
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+.table-empty {
+    text-align: center;
+    color: #97897f;
+    padding: 24px 12px;
+}
+
+.muted {
+    color: #958980;
+    font-size: 11px;
+}
+
+.status-badge {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 4px 11px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    background: #ece6e1;
+    color: #75675d;
+}
+
+.status-badge.pending {
+    background: #f0ebe7;
+    color: #7a6050;
+}
+
+.status-badge.accepted,
+.status-badge.confirmed {
+    background: #e8f3eb;
+    color: #3f6a4b;
+}
+
+.status-badge.denied,
+.status-badge.cancelled {
+    background: #f5ecea;
+    color: #8f5c50;
+}
+
+.status-badge.completed {
+    background: #ece8e5;
+    color: #6e645d;
+}
+
+.action-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.inline-form {
+    margin: 0;
+}
+
+.btn-action {
+    border: none;
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    color: #fff;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.btn-action:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.btn-accept {
+    background: #4f7759;
+}
+
+.btn-deny {
+    background: #936056;
+}
+
+/* Admin header dropdown nav (replaces long link row) */
+.admin-hero nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-hero .nav-dropdown {
+    position: relative;
+}
+
+.admin-hero .nav-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-light);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.admin-hero .nav-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.admin-hero .nav-dropdown[open] summary {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.admin-hero .nav-dropdown ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    min-width: 220px;
+    padding: 10px;
+    margin: 0;
+    list-style: none;
+    border-radius: 14px;
+    background: rgba(62, 56, 51, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+    z-index: 50;
+}
+
+.admin-hero .nav-dropdown ul a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+.admin-hero .nav-dropdown ul a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--primary-color);
+}
+
+.admin-hero .admin-settings-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text-light);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.admin-hero .admin-settings-link:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--primary-color);
+}
+
+/* Admin quick links (Service Editor / Log Out buttons) */
+.admin-quick-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.admin-quick-link:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
+}
+
+.admin-quick-link.logout {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.admin-quick-link.logout:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--primary-color);
+}
+
+
+@media (max-width: 1100px) {
+    .summary-grid {
+        grid-template-columns: repeat(3, minmax(140px, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .admin-welcome-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(130px, 1fr));
+    }
+
+    .admin-panel {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-dashboard-container {
+        padding-top: 24px;
+    }
+
+    .admin-panel-head h2 {
+        font-size: 24px;
+    }
+}
